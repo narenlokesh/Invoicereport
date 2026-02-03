@@ -1,0 +1,51 @@
+{
+  "name": "sampleproject",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.4.0",
+    "@sap-cloud-sdk/http-client": "^4.4.0",
+    "@sap-cloud-sdk/resilience": "^4.4.0",
+    "@sap/cds": "^9",
+    "express": "^4",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "SALESORDERSIMULATION_0001": {
+        "kind": "odata",
+        "model": "srv/external/SALESORDERSIMULATION_0001",
+        "credentials": {
+          "destination": "BTP_BAS_S4H",
+          "path": "/sap/opu/odatav4/sap/api_salesorder/srvd_a2x/sap/salesorder/0001/"
+       
+
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "connectivity": true,
+      "destinations": true,
+      "BillingReport": {
+        "kind": "odata",
+        "model": "srv/external/BillingReport",
+        "credentials": {
+          "destination": "BTP_BAS_S4H",
+          "path": "/sap/opu/odatav4/sap/api_billingdocument/srvd_a2x/sap/billingdocument/0001/"
+          
+
+         
+        }
+      }
+    }
+  }
+}
